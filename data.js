@@ -42,5 +42,6 @@ window.HARD30 = {
   ],
 
   pledges: [
+    { name: "Anubhav", handle: "AnubhavSin03", avatar: "", amount: 2500, date: "2026-12-01", status: "pledged" },
   ]
 };
