@@ -76,6 +76,7 @@ h1 .big{display:block;font-size:clamp(64px,11vw,132px);color:var(--red);line-hei
 .why h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
 .why p{font-size:17px;margin:0 0 12px;max-width:50ch;color:var(--mute)}
 .why .hit{font-family:Anton,Impact,sans-serif;font-size:clamp(26px,3.4vw,36px);line-height:1.1;color:var(--red);margin:20px 0 8px}
+.why .dad{font-size:18px;font-weight:700;color:var(--ink);font-style:italic}
 .why .last{font-weight:700;margin:0;color:var(--ink)}
 
 .physique{border-top:1px solid var(--line);text-align:center}
