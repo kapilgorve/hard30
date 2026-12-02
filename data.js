@@ -31,7 +31,7 @@ window.HARD30 = {
     },
     goal: 100000,              // target for supporters' pledges (progress bar)
     minPledge: 200,            // rupees
-    whatsapp: "919999999999"   // your WhatsApp number: country code + number, no + or spaces
+    whatsapp: "919922234778"   // your WhatsApp number: country code + number, no + or spaces
   },
 
   rules: [
