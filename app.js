@@ -161,7 +161,23 @@
     if (!amount || amount < MIN) { err.textContent = `Minimum pledge is ${inr(MIN)}.`; amtIn.setAttribute("aria-invalid", "true"); amtIn.focus(); return; }
     err.textContent = "";
     const msg = `Hi! I'm pledging ${inr(amount)} to charity if you complete #Hard30.\nName: ${name}` + (handle ? `\nX: @${handle}` : "");
-    window.location.href = "https://wa.me/" + String(c.whatsapp).replace(/\D/g, "") + "?text=" + encodeURIComponent(msg);
+    const num = String(c.whatsapp).replace(/\D/g, "");
+    const q = "phone=" + num + "&text=" + encodeURIComponent(msg);
+    // fallback panel is always prepared, then we try the app
+    $("fbWa").href = "https://api.whatsapp.com/send?" + q;
+    $("fbMsg").textContent = msg;
+    $("fbNum").textContent = "+" + num;
+    $("fallback").hidden = false;
+    const ua = navigator.userAgent || "";
+    const mobile = /Android|iPhone|iPad|iPod/i.test(ua);
+    if (mobile) window.location.href = "whatsapp://send?" + q;
+    else window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  });
+
+  $("fbCopy").addEventListener("click", async () => {
+    const t = $("fbMsg").textContent;
+    try { await navigator.clipboard.writeText(t); $("fbCopy").textContent = "Copied!"; }
+    catch { const r = document.createRange(); r.selectNodeContents($("fbMsg")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); $("fbCopy").textContent = "Selected. Copy it manually"; }
   });
 
   $("updated").textContent = new Date(document.lastModified).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });

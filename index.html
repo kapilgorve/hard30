@@ -127,6 +127,13 @@
         <p class="err" id="pErr" role="alert"></p>
         <button type="submit" class="cta">Confirm on WhatsApp</button>
         <p class="note">Opens WhatsApp with your pledge typed out. Nothing is sent until you hit send.</p>
+        <div class="fallback" id="fallback" hidden>
+          <p><b>WhatsApp didn't open?</b> Some in-app browsers (like X's) block it. Try one of these:</p>
+          <a class="fb-btn" id="fbWa" target="_blank" rel="noopener">Open in WhatsApp</a>
+          <p class="fb-msg" id="fbMsg"></p>
+          <button type="button" class="fb-btn ghost" id="fbCopy">Copy message</button>
+          <p class="note">Then send it to <b id="fbNum"></b> on WhatsApp, or reply to my pinned tweet on X.</p>
+        </div>
       </form>
     </div>
   </section>

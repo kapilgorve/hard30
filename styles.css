@@ -145,6 +145,11 @@ h1 .big{display:block;font-size:clamp(64px,11vw,132px);color:var(--red);line-hei
 .pledge-form .cta{border:0;cursor:pointer;font:800 17px Archivo,sans-serif;justify-content:center;margin-top:8px;background:#1f9d55}
 .err{color:var(--red);font-weight:600;margin:0;min-height:1.2em;font-size:15px}
 .note{color:var(--mute);font-size:14px;margin:0}
+.fallback{margin-top:10px;padding:14px;border:2px dashed var(--line);border-radius:12px;display:grid;gap:10px}
+.fallback p{margin:0;font-size:15px}
+.fb-msg{background:var(--bg);border-radius:8px;padding:10px;white-space:pre-line;font-size:14px}
+.fb-btn{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:#1f9d55;color:#fff;font:800 16px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.fb-btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .tag{display:inline-block;font:600 12px Archivo,sans-serif;padding:2px 8px;border-radius:99px;margin-top:4px;background:var(--red-soft);color:var(--red)}
 .tag.paid{background:#d9f2e3;color:#16703c}
 
