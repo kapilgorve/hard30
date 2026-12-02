@@ -51,9 +51,9 @@
         <div class="deal">
           <p class="deal-title">The deal</p>
           <ul>
-            <li>I follow <span id="ruleCount">6</span> strict rules every day for 30 days, with proof posted on X every night.</li>
+            <li><b>When pledges reach ₹1,00,000,</b> I start: <span id="ruleCount">6</span> strict rules every day for 30 days, with proof posted on X every night.</li>
             <li><b>If I break one, even once,</b> my ₹1,00,000 goes to charity.</li>
-            <li><b>If I make it to day 30,</b> everyone who pledged donates to charity.</li>
+            <li><b>If I finish all 30 days,</b> everyone who pledged donates to charity.</li>
           </ul>
           <p class="deal-end">Either way, charity wins.</p>
         </div>
@@ -76,13 +76,13 @@
 
   <section class="raised band" id="raised">
     <div class="raised-num">
-      <p class="label">Pledged to charity by supporters</p>
+      <p class="label" id="raisedLabel">Pledged to charity by supporters</p>
       <p class="total" id="total">₹0</p>
       <p class="sub" id="raisedSub">from 0 supporters</p>
     </div>
     <div class="meter-wrap">
       <div class="meter"><i id="meterFill"></i></div>
-      <p class="meter-lbl"><span id="pct">0%</span> of the goal: match my <span id="goal">₹1,00,000</span></p>
+      <p class="meter-lbl" id="meterLbl"><span id="pct">0%</span> of <span id="goal">₹1,00,000</span>. The challenge starts when this hits 100%.</p>
     </div>
   </section>
 
@@ -110,6 +110,7 @@
         <h2>Back the challenge</h2>
         <ol class="steps">
           <li><b>Pledge an amount</b> below. Minimum <span class="min-amt">₹200</span>. You pay nothing now.</li>
+          <li><b>At ₹1,00,000 pledged,</b> the 30 days begin.</li>
           <li><b>Confirm on WhatsApp.</b> The message is typed out for you. Just hit send.</li>
           <li><b>Your name goes up</b> on the wall within a day.</li>
           <li><b>If I finish all 30 days,</b> you donate your pledge directly to <a class="charity-link" target="_blank" rel="noopener"><span class="charity-name"></span></a>.</li>

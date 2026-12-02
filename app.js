@@ -37,11 +37,12 @@
   // ---- day maths (India time)
   const DAY = 864e5;
   const istToday = () => { const n = new Date(Date.now() + 330 * 6e4); return Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()); };
-  const [y, m, d] = c.startDate.split("-").map(Number);
+  const locked = !c.startDate;
+  const [y, m, d] = (c.startDate || "2000-01-01").split("-").map(Number);
   const start = Date.UTC(y, m - 1, d);
   const dayNum = Math.floor((istToday() - start) / DAY) + 1; // 1 = first day
   const fmt = t => new Date(t).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "UTC" });
-  $("dateRange").textContent = fmt(start) + " – " + fmt(start + (c.days - 1) * DAY);
+  $("dateRange").textContent = locked ? "Not started yet" : fmt(start) + " – " + fmt(start + (c.days - 1) * DAY);
 
   const failed = c.status === "failed" && c.failedOnDay;
   const finished = c.status === "completed";
@@ -53,7 +54,7 @@
     let cls = "day";
     if (failed) cls += i < c.failedOnDay ? " done" : i === c.failedOnDay ? " fail" : " lost";
     else if (i <= verified) cls += " done";
-    else if (i === current) cls += " today";
+    else if (!locked && i === current) cls += " today";
     cells += `<div class="${cls}" title="Day ${i}">${i}</div>`;
   }
   $("grid").innerHTML = cells;
@@ -66,9 +67,10 @@
   const ss = $("stakeStatus");
   if (failed) { ss.textContent = "Donated"; ss.className = "lost"; }
   else if (c.status === "completed") { ss.textContent = "Kept"; ss.className = "safe"; }
+  else if (locked) ss.textContent = "Not yet";
   else ss.textContent = "At risk";
 
-  $("statusLine").textContent =
+  $("statusLine").textContent = locked ? `Starts at ${inr(c.unlockAt || c.goal)} pledged` :
     failed ? `Broke on day ${c.failedOnDay}. ₹1 lakh donated.` :
     finished ? `Completed all ${c.days} days` :
     dayNum < 1 ? `Starts ${fmt(start)}` :

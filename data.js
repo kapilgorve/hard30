@@ -20,7 +20,8 @@ window.HARD30 = {
   },
 
   challenge: {
-    startDate: "2026-12-02",   // Day 1
+    unlockAt: 100000,          // challenge starts once pledges reach this
+    startDate: "",             // set to "YYYY-MM-DD" (Day 1) once pledges reach unlockAt
     days: 30,
     stake: 100000,             // your own money on the line
     verifiedDay: 0,            // last day with proof posted on X — update this daily
