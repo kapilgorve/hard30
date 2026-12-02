@@ -1,29 +1,32 @@
 # Hard30
 
-30 days. Zero bites off plan. ₹1,00,000 to charity if I break.
+I bet ₹1,00,000 on myself: 30 days, 6 rules. Break one and the money goes to charity.
 
-Plain HTML/CSS/JS. No build step. Netlify publishes the repo root (`netlify.toml`).
+Live: https://kapil-hard30.pages.dev/
+
+Plain HTML/CSS/JS with no build step. Cloudflare Pages deploys every push to `main` (build command: none, output directory: `/`).
 
 ## Files
-- `data.js` — **the only file you edit**: owner info, challenge status, rules, donations
-- `index.html`, `styles.css`, `app.js` — the site
-- `assets/me.jpg` — your profile photo
-- `assets/avatars/` — donor photos (optional)
-- `private/` — payment screenshots. Git-ignored. Never commit these.
+- `data.js`: **the only file you edit.** Owner info, challenge state, rules, pledges
+- `index.html`, `styles.css`, `app.js`: the site
+- `assets/me.jpg`: profile photo
+- `assets/og.png`: share preview image (1200×630) for X and WhatsApp
+- `private/`: never committed (git-ignored)
 
-## Adding a donation
-1. Save the payment screenshot to `private/screenshots/YYYY-MM-DD-name.jpg`.
-2. Add a block to the top of `donations` in `data.js`:
-   ```js
-   { name: "Rahul Sharma", handle: "rahul_codes", avatar: "", amount: 500, date: "2026-12-03" },
-   ```
-   - `handle`: X handle without `@`, or `""`.
-   - `avatar`: `""` tries the X profile photo automatically, then falls back to a blank avatar. To pin a photo, save it as `assets/avatars/<handle>.jpg` and put that path here.
-3. Commit and push. Netlify redeploys in about a minute.
+## Daily update
+After posting proof on X, set `verifiedDay` in `data.js` to that day number. Only days up to `verifiedDay` show as done on the tracker.
+
+## Adding a pledge
+Supporters confirm on WhatsApp. Add a line at the top of `pledges` in `data.js`:
+```js
+{ name: "Rahul Sharma", handle: "rahul_codes", avatar: "", amount: 500, date: "2026-12-03", status: "pledged" },
+```
+- `handle`: X handle without `@`, or `""`
+- `avatar`: `""` uses the X profile photo, else a blank avatar
+- `status`: `"pledged"` now, `"paid"` after they donate on day 30
 
 ## If a rule is broken
-In `data.js` set `status: "failed"` and `failedOnDay: <day>`.
-After day 30, set `status: "completed"`.
+Set `status: "failed"` and `failedOnDay: <day>`. After day 30, set `status: "completed"`.
 
 ## Preview locally
-Open `index.html` in a browser. No server needed.
+Open `index.html` in a browser.

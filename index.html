@@ -7,6 +7,16 @@
 <meta name="description" content="30 days. Zero bites off plan. ₹1,00,000 to charity if I break.">
 <meta property="og:title" content="Hard30 — Fitness and mental resilience challenge">
 <meta property="og:description" content="30 days. Zero bites off plan. ₹1,00,000 to charity if I break.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kapil-hard30.pages.dev/">
+<meta property="og:image" content="https://kapil-hard30.pages.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kapilgorve">
+<meta name="twitter:title" content="I bet ₹1,00,000 on myself — Hard30">
+<meta name="twitter:description" content="30 days. 6 rules. Break one, and my ₹1,00,000 goes to charity.">
+<meta name="twitter:image" content="https://kapil-hard30.pages.dev/assets/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -15,7 +25,7 @@
 <body>
 <header class="top band">
   <a class="logo" href="#">HARD<span>30</span></a>
-  <nav><a href="#why">Why</a><a href="#raised">Raised</a><a href="#rules">Rules</a><a href="#wall">Supporters</a><a href="#pledge">Pledge</a></nav>
+  <nav><a href="#why">Why</a><a href="#raised">Pledges</a><a href="#rules">Rules</a><a href="#wall">Supporters</a><a href="#pledge">Back it</a></nav>
 </header>
 
 <main>
@@ -33,14 +43,14 @@
       </div>
       <p class="bio" id="ownerBio"></p>
       <div class="why" id="why">
-        <h2>My whole life, I've run when it got hard.</h2>
+        <h2>My whole life, I've run away.</h2>
         <p>Not because I couldn't do it. Because I was scared of losing. So I never fully committed to anything.</p>
         <p class="hit">This time, running costs ₹1 lakh.</p>
         <p class="last">30 days to build the one thing I've never had: the will to stay.</p>
         <div class="deal">
           <p class="deal-title">The deal</p>
           <ul>
-            <li>I follow 4 strict rules every day for 30 days.</li>
+            <li>I follow <span id="ruleCount">6</span> strict rules every day for 30 days, with proof posted on X every night.</li>
             <li><b>If I break one, even once,</b> my ₹1,00,000 goes to charity.</li>
             <li><b>If I make it to day 30,</b> everyone who pledged donates to charity.</li>
           </ul>
@@ -51,12 +61,12 @@
 
     <div class="ticket" aria-label="Challenge calendar">
       <div class="ticket-head">
-        <span>Pledge no. 001</span>
+        <span>30-day tracker</span>
         <span id="dateRange"></span>
       </div>
       <div class="grid" id="grid"></div>
       <div class="ticket-foot">
-        <div><b id="daysDone">0</b><small>days clean</small></div>
+        <div><b id="daysDone">0</b><small>days verified</small></div>
         <div><b id="daysLeft">30</b><small>to go</small></div>
         <div><b id="stakeStatus">At risk</b><small>₹1 lakh stake</small></div>
       </div>
@@ -71,14 +81,14 @@
     </div>
     <div class="meter-wrap">
       <div class="meter"><i id="meterFill"></i></div>
-      <p class="meter-lbl"><span id="pct">0%</span> of <span id="goal">₹1,00,000</span> goal</p>
+      <p class="meter-lbl"><span id="pct">0%</span> of the goal: match my <span id="goal">₹1,00,000</span></p>
     </div>
   </section>
 
   <section class="rules band" id="rules">
     <h2>The rules. Every day for 30 days.</h2>
     <ol class="rule-list" id="ruleList"></ol>
-    <p class="fine">Break any rule once and my ₹1,00,000 goes to <b class="charity-name"></b>.</p>
+    <p class="fine">Daily proof: <a id="proofLink" target="_blank" rel="noopener">@kapilgorve on X</a></p>
   </section>
 
   <section class="wall band" id="wall">
@@ -101,7 +111,7 @@
           <li><b>Pledge an amount</b> below. Minimum <span class="min-amt">₹200</span>. You pay nothing now.</li>
           <li><b>Confirm on WhatsApp.</b> The message is typed out for you. Just hit send.</li>
           <li><b>Your name goes up</b> on the wall within a day.</li>
-          <li><b>If I finish all 30 days,</b> you donate your pledge directly to <a class="charity-link" target="_blank" rel="noopener"><span class="charity-name"></span></a>. If I break, my ₹1 lakh goes there and you owe nothing.</li>
+          <li><b>If I finish all 30 days,</b> you donate your pledge directly to <a class="charity-link" target="_blank" rel="noopener"><span class="charity-name"></span></a>.</li>
         </ol>
       </div>
       <form class="pledge-form" id="pledgeForm" novalidate>
@@ -122,11 +132,12 @@
 
 <section class="band physique">
   <h2>This isn't about my physique.</h2>
-  <p>I'm happy with my body as it is. The weight will come with time.</p>
+  <p>I'm happy with my body as it is. I'm not happy with how often I quit.</p>
+  <p class="about">It's about mental resilience. Learning to stay when things get hard, instead of running away.</p>
 </section>
 
 <footer class="band foot">
-  <p>Hard30 · Updated <span id="updated"></span></p>
+  <p>Hard30 · <a id="footProof" target="_blank" rel="noopener">@kapilgorve on X</a> · Updated <span id="updated"></span></p>
 </footer>
 
 <script src="data.js"></script>

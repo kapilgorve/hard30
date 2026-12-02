@@ -44,25 +44,28 @@
   $("dateRange").textContent = fmt(start) + " – " + fmt(start + (c.days - 1) * DAY);
 
   const failed = c.status === "failed" && c.failedOnDay;
-  const finished = c.status === "completed" || (!failed && dayNum > c.days);
+  const finished = c.status === "completed";
   const current = failed ? c.failedOnDay : Math.min(Math.max(dayNum, 0), c.days + 1);
 
+  const verified = Math.min(Number(c.verifiedDay) || 0, c.days);
   let cells = "";
   for (let i = 1; i <= c.days; i++) {
     let cls = "day";
     if (failed) cls += i < c.failedOnDay ? " done" : i === c.failedOnDay ? " fail" : " lost";
-    else if (finished || i < current) cls += " done";
+    else if (i <= verified) cls += " done";
     else if (i === current) cls += " today";
     cells += `<div class="${cls}" title="Day ${i}">${i}</div>`;
   }
   $("grid").innerHTML = cells;
 
-  const done = failed ? c.failedOnDay - 1 : finished ? c.days : Math.max(current - 1, 0);
+  const done = failed ? c.failedOnDay - 1 : verified;
   $("daysDone").textContent = done;
   $("daysLeft").textContent = failed ? "—" : c.days - done;
+  if (c.proofUrl) ["proofLink", "footProof"].forEach(id => { const a = $(id); if (a) a.href = c.proofUrl; });
+  if ($("ruleCount")) $("ruleCount").textContent = D.rules.length;
   const ss = $("stakeStatus");
   if (failed) { ss.textContent = "Donated"; ss.className = "lost"; }
-  else if (finished) { ss.textContent = "Kept"; ss.className = "safe"; }
+  else if (c.status === "completed") { ss.textContent = "Kept"; ss.className = "safe"; }
   else ss.textContent = "At risk";
 
   $("statusLine").textContent =

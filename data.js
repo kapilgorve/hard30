@@ -16,13 +16,15 @@ window.HARD30 = {
     name: "Kapil Gorve",
     handle: "kapilgorve",
     avatar: "assets/me.jpg",
-    bio: "Software engineer and working dad from Pune. I put ₹1,00,000 of my own money behind 30 days of zero excuses."
+    bio: "Software engineer and working dad from Pune."
   },
 
   challenge: {
     startDate: "2026-12-02",   // Day 1
     days: 30,
     stake: 100000,             // your own money on the line
+    verifiedDay: 0,            // last day with proof posted on X — update this daily
+    proofUrl: "https://x.com/kapilgorve", // where daily proof is posted
     status: "live",            // "live" | "failed" | "completed"
     failedOnDay: null,         // e.g. 12 if a rule is broken on day 12
     charity: {
@@ -36,9 +38,11 @@ window.HARD30 = {
 
   rules: [
     { title: "200g protein", text: "Every single day. No “close enough”." },
-    { title: "Lean meats only", text: "Air-fried chicken, fish and salads. Not one bite off plan." },
-    { title: "25,000+ steps", text: "Daily minimum, tracked and posted." },
-    { title: "Strength training", text: "A real lifting session, every day." }
+    { title: "Lean meat, eggs, whey and plain salads", text: "Nothing else. No oil, no dressing." },
+    { title: "No carbs. No sugar. No alcohol.", text: "No rice, roti, bread or sweets. Not a single exception." },
+    { title: "25,000+ steps", text: "Daily minimum, tracked on my phone." },
+    { title: "Strength training", text: "A real lifting session, every day." },
+    { title: "Proof on X, every night", text: "Steps, meals, workout and a progress photo, posted before bed. A missed post is a broken day." }
   ],
 
   pledges: [
