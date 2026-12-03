@@ -55,7 +55,8 @@
     if (failed) cls += i < c.failedOnDay ? " done" : i === c.failedOnDay ? " fail" : " lost";
     else if (i <= verified) cls += " done";
     else if (!locked && i === current) cls += " today";
-    cells += `<div class="${cls}" title="Day ${i}">${i}</div>`;
+    const hasLog = (D.log || []).some(l => l.day === i);
+    cells += hasLog && cls.includes("done") ? `<a class="${cls}" href="#day-${i}" title="See Day ${i} proof">${i}</a>` : `<div class="${cls}" title="Day ${i}">${i}</div>`;
   }
   $("grid").innerHTML = cells;
 
@@ -95,6 +96,50 @@
     const p = document.createElement("p"); p.textContent = r.text;
     li.append(b, p); rl.append(li);
   });
+
+  // ---- daily proof log
+  {
+    const wrap = $("days"), logs = (D.log || []).slice().sort((a, b) => b.day - a.day);
+    $("logEmpty").hidden = logs.length > 0;
+    const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+    for (const l of logs) {
+      const card = el("article", "dcard"); card.id = "day-" + l.day;
+      const head = el("div", "dhead");
+      head.append(el("b", null, `Day ${l.day}/${c.days}`));
+      if (l.date) { const [yy, mm, dd] = l.date.split("-").map(Number); head.append(el("span", null, fmt(Date.UTC(yy, mm - 1, dd)) + " · ✅ Done")); }
+      const body = el("div", "dbody"), left = el("div");
+      const stats = el("div", "stats");
+      if (l.steps) { const d = el("div"); d.append(el("b", null, Number(l.steps).toLocaleString("en-IN")), el("small", null, "steps")); stats.append(d); }
+      if (l.sleep) { const d = el("div"); d.append(el("b", null, l.sleep), el("small", null, "sleep")); stats.append(d); }
+      left.append(stats);
+      for (const m of l.meals || []) { const sec = el("div", "dsec"); sec.append(el("h3", null, m.label), el("p", null, m.text)); left.append(sec); }
+      if (l.workout) {
+        const sec = el("div", "dsec"); sec.append(el("h3", null, "Workout: " + l.workout.title));
+        const ul = el("ul"); (l.workout.sets || []).forEach(x => ul.append(el("li", null, x))); sec.append(ul);
+        if (l.workout.note) sec.append(el("p", "dnote", l.workout.note));
+        left.append(sec);
+      }
+      const ph = el("div", "photos");
+      for (const p of l.photos || []) {
+        const a = el("a"); a.href = p.src; a.target = "_blank"; a.rel = "noopener";
+        const img = el("img"); img.src = p.src; img.alt = p.alt || ""; img.loading = "lazy"; a.append(img); ph.append(a);
+      }
+      body.append(left, ph); card.append(head, body);
+      const vids = l.videos || (l.video ? [l.video] : []);
+      if (vids.length) {
+        const vw = el("div", "dvids");
+        for (const x of vids) {
+          const fig = el("figure", "dvid"), v = el("video");
+          v.src = x.src; if (x.poster) v.poster = x.poster;
+          v.controls = true; v.playsInline = true; v.preload = "none";
+          fig.append(v); if (x.caption) fig.append(el("figcaption", null, x.caption));
+          vw.append(fig);
+        }
+        card.append(vw);
+      }
+      wrap.append(card);
+    }
+  }
 
   // ---- donor wall
   function renderWall(sort) {
